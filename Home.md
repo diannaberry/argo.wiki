@@ -4,7 +4,6 @@
 ##Trinity
 `matt@matt-VirtualBox:/media/sf_vmdata/Ai/data$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/`
 
-Error, cannot find path to bowtie () or bowtie-build (), which is now needed as part of Chrysalis' read scaffolding step.  If you should choose to not run bowtie, include the --no_bowtie in your Trinity command.
-
-type in 'bowtie' in command line and was prompted to install sudo 
+resolved errors: Error, cannot find path to bowtie () or bowtie-build (), which is now needed as part of Chrysalis' read scaffolding step.  If you should choose to not run bowtie, include the --no_bowtie in your Trinity command. 
+typed in 'bowtie' in command line and was prompted to install sudo 
 re ran above command and it seems to be working
