@@ -1,4 +1,4 @@
-## Created Checksum file for all fastq files
+## Created Checksum file for trimmed fastq files
 `matt@matt-VirtualBox:/media/sf_vmdata/argo$ md5sum CD0*.fq >checksums01252016.txt`
 #checksums for all files:
 check sum | file  name
