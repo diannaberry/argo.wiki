@@ -8,71 +8,72 @@
 
 `matt@matt-VirtualBox:/media/sf_vmdata/Ai/results/fastqc$ cat */summary.txt > fastqcsummaries.txt`
 
-
-PASS	Basic Statistics	CD001_1_output_forward_paired.fq  
-PASS	Per base sequence quality	CD001_1_output_forward_paired.fq  
-PASS	Per sequence quality scores	CD001_1_output_forward_paired.fq  
-WARN	Per base sequence content	CD001_1_output_forward_paired.fq  
-PASS	Per base GC content	CD001_1_output_forward_paired.fq  
-FAIL	Per sequence GC content	CD001_1_output_forward_paired.fq  
-PASS	Per base N content	CD001_1_output_forward_paired.fq  
-WARN	Sequence Length Distribution	CD001_1_output_forward_paired.fq  
-FAIL	Sequence Duplication Levels	CD001_1_output_forward_paired.fq  
-WARN	Overrepresented sequences	CD001_1_output_forward_paired.fq  
-WARN	Kmer Content	CD001_1_output_forward_paired.fq  
-PASS	Basic Statistics	CD001_3_output_reverse_paired.fq  
-PASS	Per base sequence quality	CD001_3_output_reverse_paired.fq  
-PASS	Per sequence quality scores	CD001_3_output_reverse_paired.fq  
-WARN	Per base sequence content	CD001_3_output_reverse_paired.fq  
-PASS	Per base GC content	CD001_3_output_reverse_paired.fq  
-FAIL	Per sequence GC content	CD001_3_output_reverse_paired.fq  
-PASS	Per base N content	CD001_3_output_reverse_paired.fq  
-WARN	Sequence Length Distribution	CD001_3_output_reverse_paired.fq  
-FAIL	Sequence Duplication Levels	CD001_3_output_reverse_paired.fq  
-WARN	Overrepresented sequences	CD001_3_output_reverse_paired.fq  
-WARN	Kmer Content	CD001_3_output_reverse_paired.fq  
-PASS	Basic Statistics	CD002_1_output_forward_paired.fq  
-PASS	Per base sequence quality	CD002_1_output_forward_paired.fq  
-PASS	Per sequence quality scores	CD002_1_output_forward_paired.fq  
-WARN	Per base sequence content	CD002_1_output_forward_paired.fq  
-PASS	Per base GC content	CD002_1_output_forward_paired.fq  
-FAIL	Per sequence GC content	CD002_1_output_forward_paired.fq  
-PASS	Per base N content	CD002_1_output_forward_paired.fq  
-WARN	Sequence Length Distribution	CD002_1_output_forward_paired.fq 
-FAIL	Sequence Duplication Levels	CD002_1_output_forward_paired.fq  
-WARN	Overrepresented sequences	CD002_1_output_forward_paired.fq  
-WARN	Kmer Content	CD002_1_output_forward_paired.fq  
-PASS	Basic Statistics	CD002_3_output_reverse_paired.fq  
-PASS	Per base sequence quality	CD002_3_output_reverse_paired.fq  
-PASS	Per sequence quality scores	CD002_3_output_reverse_paired.fq  
-WARN	Per base sequence content	CD002_3_output_reverse_paired.fq  
-PASS	Per base GC content	CD002_3_output_reverse_paired.fq  
-FAIL	Per sequence GC content	CD002_3_output_reverse_paired.fq  
-PASS	Per base N content	CD002_3_output_reverse_paired.fq  
-WARN	Sequence Length Distribution	CD002_3_output_reverse_paired.fq  
-FAIL	Sequence Duplication Levels	CD002_3_output_reverse_paired.fq  
-WARN	Overrepresented sequences	CD002_3_output_reverse_paired.fq  
-WARN	Kmer Content	CD002_3_output_reverse_paired.fq  
-PASS	Basic Statistics	CD003_1_output_forward_paired.fq  
-PASS	Per base sequence quality	CD003_1_output_forward_paired.fq  
-PASS	Per sequence quality scores	CD003_1_output_forward_paired.fq  
-WARN	Per base sequence content	CD003_1_output_forward_paired.fq  
-PASS	Per base GC content	CD003_1_output_forward_paired.fq  
-FAIL	Per sequence GC content	CD003_1_output_forward_paired.fq  
-PASS	Per base N content	CD003_1_output_forward_paired.fq  
-WARN	Sequence Length Distribution	CD003_1_output_forward_paired.fq  
-FAIL	Sequence Duplication Levels	CD003_1_output_forward_paired.fq  
-WARN	Overrepresented sequences	CD003_1_output_forward_paired.fq  
-WARN	Kmer Content	CD003_1_output_forward_paired.fq  
-PASS	Basic Statistics	CD003_3_output_reverse_paired.fq  
-PASS	Per base sequence quality	CD003_3_output_reverse_paired.fq  
-PASS	Per sequence quality scores	CD003_3_output_reverse_paired.fq  
-WARN	Per base sequence content	CD003_3_output_reverse_paired.fq  
-PASS	Per base GC content	CD003_3_output_reverse_paired.fq  
-FAIL	Per sequence GC content	CD003_3_output_reverse_paired.fq  
-PASS	Per base N content	CD003_3_output_reverse_paired.fq  
-WARN	Sequence Length Distribution	CD003_3_output_reverse_paired.fq  
-FAIL	Sequence Duplication Levels	CD003_3_output_reverse_paired.fq  
+Pass/Fail | Test | Sequence Name
+-----|---------------------|-----------------------------------
+PASS|Basic Statistics|CD001_1_output_forward_paired.fq  
+PASS|Per base sequence quality|CD001_1_output_forward_paired.fq  
+PASS|Per sequence quality scores|CD001_1_output_forward_paired.fq  
+WARN|Per base sequence content|CD001_1_output_forward_paired.fq  
+PASS|Per base GC content|CD001_1_output_forward_paired.fq  
+FAIL|Per sequence GC content|CD001_1_output_forward_paired.fq  
+PASS|Per base N content|CD001_1_output_forward_paired.fq  
+WARN|Sequence Length Distribution|CD001_1_output_forward_paired.fq  
+FAIL|Sequence Duplication Levels|CD001_1_output_forward_paired.fq  
+WARN|Overrepresented sequences|CD001_1_output_forward_paired.fq  
+WARN|Kmer Content|CD001_1_output_forward_paired.fq  
+PASS|Basic Statistics|	CD001_3_output_reverse_paired.fq  
+PASS|	Per base sequence quality|	CD001_3_output_reverse_paired.fq  
+PASS|	Per sequence quality scores|	CD001_3_output_reverse_paired.fq  
+WARN|	Per base sequence content|	CD001_3_output_reverse_paired.fq  
+PASS|	Per base GC content	|CD001_3_output_reverse_paired.fq  
+FAIL|	Per sequence GC content	|CD001_3_output_reverse_paired.fq  
+PASS	|Per base N content	|CD001_3_output_reverse_paired.fq  
+WARN	|Sequence Length Distribution	|CD001_3_output_reverse_paired.fq  
+FAIL	|Sequence Duplication Levels|	CD001_3_output_reverse_paired.fq  
+WARN|	Overrepresented sequences	|CD001_3_output_reverse_paired.fq  
+WARN|	Kmer Content	|CD001_3_output_reverse_paired.fq  
+PASS|	Basic Statistics|	CD002_1_output_forward_paired.fq  
+PASS	|Per base sequence quality|	CD002_1_output_forward_paired.fq  
+PASS	|Per sequence quality scores|	CD002_1_output_forward_paired.fq  
+WARN|	Per base sequence content|	CD002_1_output_forward_paired.fq  
+PASS|	Per base GC content|	CD002_1_output_forward_paired.fq  
+FAIL	|Per sequence GC content|	CD002_1_output_forward_paired.fq  
+PASS	|Per base N content	|CD002_1_output_forward_paired.fq  
+WARN	|Sequence Length Distribution|	CD002_1_output_forward_paired.fq 
+FAIL	|Sequence Duplication Levels|	CD002_1_output_forward_paired.fq  
+WARN	|Overrepresented sequences|	CD002_1_output_forward_paired.fq  
+WARN	|Kmer Content|	CD002_1_output_forward_paired.fq  
+PASS	|Basic Statistics|	CD002_3_output_reverse_paired.fq  
+PASS	|Per base sequence quality|	CD002_3_output_reverse_paired.fq  
+PASS	|Per sequence quality scores	|CD002_3_output_reverse_paired.fq  
+WARN	|Per base sequence content|	CD002_3_output_reverse_paired.fq  
+PASS	|Per base GC content	|CD002_3_output_reverse_paired.fq  
+FAIL	|Per sequence GC content	|CD002_3_output_reverse_paired.fq  
+PASS	|Per base N content|	CD002_3_output_reverse_paired.fq  
+WARN	|Sequence Length Distribution	|CD002_3_output_reverse_paired.fq  
+FAIL	|Sequence Duplication Levels|	CD002_3_output_reverse_paired.fq  
+WARN	|Overrepresented sequences	|CD002_3_output_reverse_paired.fq  
+WARN	|Kmer Content	|CD002_3_output_reverse_paired.fq  
+PASS	|Basic Statistics|	CD003_1_output_forward_paired.fq  
+PASS	|Per base sequence quality|	CD003_1_output_forward_paired.fq  
+PASS	|Per sequence quality scores|	CD003_1_output_forward_paired.fq  
+WARN	|Per base sequence content	|CD003_1_output_forward_paired.fq  
+PASS	|Per base GC content	|CD003_1_output_forward_paired.fq  
+FAIL	|Per sequence GC content	|CD003_1_output_forward_paired.fq  
+PASS	|Per base N content	|CD003_1_output_forward_paired.fq  
+WARN	|Sequence Length Distribution	|CD003_1_output_forward_paired.fq  
+FAIL	|Sequence Duplication Levels	|CD003_1_output_forward_paired.fq  
+WARN	|Overrepresented sequence|s	CD003_1_output_forward_paired.fq  
+WARN	|Kmer Content	|CD003_1_output_forward_paired.fq  
+PASS	|Basic Statistics	|CD003_3_output_reverse_paired.fq  
+PASS	|Per base sequence quality|	CD003_3_output_reverse_paired.fq  
+PASS	|Per sequence quality scores	|CD003_3_output_reverse_paired.fq  
+WARN	|Per base sequence content|	CD003_3_output_reverse_paired.fq  
+PASS	|Per base GC content	|CD003_3_output_reverse_paired.fq  
+FAIL	|Per sequence GC content|	CD003_3_output_reverse_paired.fq  
+PASS	|Per base N content	|CD003_3_output_reverse_paired.fq  
+WARN	|Sequence Length Distribution	|CD003_3_output_reverse_paired.fq  
+FAIL	|Sequence Duplication Levels|	CD003_3_output_reverse_paired.fq  
 WARN	Overrepresented sequences	CD003_3_output_reverse_paired.fq  
 WARN	Kmer Content	CD003_3_output_reverse_paired.fq  
 PASS	Basic Statistics	CD004_1_output_forward_paired.fq  
