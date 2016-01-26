@@ -1,1 +1,0 @@
-https://github.com/diannaberry/argo.wiki.git
