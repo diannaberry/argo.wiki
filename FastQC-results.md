@@ -1,5 +1,5 @@
 ##FastQC results 
-#January 26, 2016
+##### January 26, 2016
 
 `$ for zip in *.zip`
 `> do`
