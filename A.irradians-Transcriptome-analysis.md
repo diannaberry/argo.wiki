@@ -1,4 +1,4 @@
-#FastQC
+##FastQC
 __code__
 ```bash
 $ ~/FastQC/fastqc *.fastq
@@ -12,13 +12,13 @@ matt@matt-VirtualBox:/media/sf_vmdata/Ai/results/fastqc$ cat */summary.txt > fas
 
 
 
-#Trimmomatic
+##Trimmomatic
 __code__
 ```javascript
 java -jar /home/matt/sw/trinityrnaseq_r20131110/trinity-plugins/Trimmomatic-0.30/trimmomatic-0.30.jar PE -phred64 /home/matt/Desktop/fastq/120920_SN650_0288_AC13J4ACXX_lane6_CD010_GAGTGG_1.fastq /home/matt/Desktop/fastq/120920_SN650_0288_AC13J4ACXX_lane6_CD010_GAGTGG_2.CLC-modified.fastq /home/matt/Desktop/fastq/CD010_1_output_forward_paired.fq /home/matt/Desktop/fastq/CD010_1_output_forward_unpaired.fq /home/matt/Desktop/fastq/CD010_3_output_reverse_paired.fq /home/matt/Desktop/fastq/CD010_3_output_reverse_unpaired.fq  LEADING:3 TRAILING:3 HEADCROP:10 SLIDINGWINDOW:4:15 MINLEN:50
 ```
 
-#Trinity
+##Trinity
 ````
 matt@matt-VirtualBox:/media/sf_vmdata/Ai/data$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
 ````
