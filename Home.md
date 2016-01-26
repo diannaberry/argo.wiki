@@ -1,1 +1,1 @@
-Welcome to the argo wiki!
+https://github.com/diannaberry/argo.wiki.git
