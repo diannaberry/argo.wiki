@@ -1,5 +1,6 @@
 ##FastQC results 
 #January 26, 2016
+on trimmed files
 
 `$ for zip in *.zip
 > do
