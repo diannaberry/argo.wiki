@@ -42,3 +42,11 @@ setting number of threads to: 2
 [805M] Kmers parsed.     Killed
 Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/Inchworm/bin/inchworm --kmers jellyfish.kmers.fa --run_inchworm -K 25 -L 25 --monitor 1  --DS  --keep_tmp_files  --num_threads 2  --PARALLEL_IWORM  > /media/sf_vmdata/Ai/results/trinityoutput/inchworm.K25.L25.DS.fa.tmp died with ret 35072 at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1990.
 ````
+
+##retrying trinity on smaller data set to see if massive file size is the issue:
+
+````
+mk dir /media/sf_vmdata/Ai/results/trintyoutput_controlsonly
+
+matt@matt-VirtualBox:/media/sf_vmdata/Ai/data$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+````
