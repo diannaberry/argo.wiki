@@ -92,3 +92,36 @@ Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/
 ````
 matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
 ````
+
+#### progress!  got past previous sticking point.  holding my breath
+
+#### inchworm passed. chrysalis failed.
+````
+###########################################################
+## Running Bowtie to map fragment ends to Inchworm Contigs
+## to use pairing info for Chrysalis' clustering 
+###############################################################
+
+CMD: ln -sf /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa target.fa 
+ln: failed to create symbolic link ‘target.fa’: Read-only file system
+COMMAND: ln -sf /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa target.fa 
+Died with exit code 256
+Exiting.
+time(seconds)        unlimited
+file(blocks)         unlimited
+data(kbytes)         unlimited
+stack(kbytes)        8192
+coredump(blocks)     0
+memory(kbytes)       unlimited
+locked memory(kbytes) 64
+process              325427
+nofiles              1024
+vmemory(kbytes)      unlimited
+locks                unlimited
+
+Error, the Chrysalis process failed:
+Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/Chrysalis/Chrysalis -i both.fa -iworm /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa -o /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/chrysalis -cpu 2  -min_glue 2 -min_iso_ratio 0.05 -glue_factor 0.05 -kmer_size 24 -weldmer_size 48  -min 200 -dist 500 -max_reads 200000  -sort_exec "/usr/bin/sort --parallel=2"  -sort_buffer_size 10G -max_mem_reads 10000000  -paired  -reads_for_pairs both.fa  -butterfly /home/matt/sw/trinityrnaseq_r20140717/Butterfly/Butterfly.jar  2>&1  died with ret 65280 at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1990.
+
+ at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1525.
+	main::run_chrysalis('/media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchwo...', 'both.fa', 200, 500, undef, 'both.fa') called at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1335
+````
