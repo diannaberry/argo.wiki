@@ -1,7 +1,7 @@
 ##codes that worked at least a little
 ##FastQC
 *26Jan2016*
-__code__
+
 ```bash
 $ ~/FastQC/fastqc *.fastq
 $ for zip in *.zip > do > unzip $zip > done
@@ -15,12 +15,14 @@ matt@matt-VirtualBox:/media/sf_vmdata/Ai/results/fastqc$ cat */summary.txt > fas
 
 
 ##Trimmomatic
-__code__
+*2015*
+
 ```javascript
 java -jar /home/matt/sw/trinityrnaseq_r20131110/trinity-plugins/Trimmomatic-0.30/trimmomatic-0.30.jar PE -phred64 /home/matt/Desktop/fastq/120920_SN650_0288_AC13J4ACXX_lane6_CD010_GAGTGG_1.fastq /home/matt/Desktop/fastq/120920_SN650_0288_AC13J4ACXX_lane6_CD010_GAGTGG_2.CLC-modified.fastq /home/matt/Desktop/fastq/CD010_1_output_forward_paired.fq /home/matt/Desktop/fastq/CD010_1_output_forward_unpaired.fq /home/matt/Desktop/fastq/CD010_3_output_reverse_paired.fq /home/matt/Desktop/fastq/CD010_3_output_reverse_unpaired.fq  LEADING:3 TRAILING:3 HEADCROP:10 SLIDINGWINDOW:4:15 MINLEN:50
 ```
 
 ##Trinity
+*27Jan2016*
 ````
 matt@matt-VirtualBox:/media/sf_vmdata/Ai/data$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
 ````
@@ -45,7 +47,7 @@ Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/Inchworm/bin/inchworm --kmers 
 ````
 
 ## retrying trinity on controls only (CD001 and CD002) smaller data set to see if massive file size is the issue:
-
+*28Jan2016*
 ````
 mkdir /media/sf_vmdata/Ai/results/trintyoutput_controlsonly
 matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --seqType fq --JM 200G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
