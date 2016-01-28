@@ -48,9 +48,47 @@ setting number of threads to: 2
 Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/Inchworm/bin/inchworm --kmers jellyfish.kmers.fa --run_inchworm -K 25 -L 25 --monitor 1  --DS  --keep_tmp_files  --num_threads 2  --PARALLEL_IWORM  > /media/sf_vmdata/Ai/results/trinityoutput/inchworm.K25.L25.DS.fa.tmp died with ret 35072 at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1990.
 ````
 
-#### retrying trinity on controls only (CD001 and CD002) smaller data set to see if massive file size is the issue:
+#### retrying trinity on controls only (CD001 and CD002) smaller data set and adding normalization to see if massive file size is the issue:
 *28Jan2016*
 ````
 mkdir /media/sf_vmdata/Ai/results/trintyoutput_controlsonly
-matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --seqType fq --JM 200G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 200G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+````
+
+####removed normalization because of the following error
+Thursday, January 28, 2016: 11:25:06	CMD: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 29964487533  --canonical  both.fa
+terminate called after throwing an instance of 'jellyfish::large_hash::array_base<jellyfish::mer_dna_ns::mer_base_static<unsigned long, 0>, unsigned long, atomic::gcc, jellyfish::large_hash::array<jellyfish::mer_dna_ns::mer_base_static<unsigned long, 0>, unsigned long, atomic::gcc, allocators::mmap> >::ErrorAllocation'
+  what():  Failed to allocate 115418766840 bytes of memory
+Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 29964487533  --canonical  both.fa died with ret 134 at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1990.
+
+
+####reran as
+
+````
+matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 120G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+````
+
+#### error
+Thursday, January 28, 2016: 11:26:46	CMD: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 17693152402  --canonical  both.fa
+terminate called after throwing an instance of 'jellyfish::large_hash::array_base<jellyfish::mer_dna_ns::mer_base_static<unsigned long, 0>, unsigned long, atomic::gcc, jellyfish::large_hash::array<jellyfish::mer_dna_ns::mer_base_static<unsigned long, 0>, unsigned long, atomic::gcc, allocators::mmap> >::ErrorAllocation'
+  what():  Failed to allocate 68151401864 bytes of memory
+Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 17693152402  --canonical  both.fa died with ret 134 at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1990.
+
+####deleted all temp folders because it seemed to be using existing both.fa (??)
+
+#### reran below.  contains normalization again - forgot to remove. will let run and see.
+
+````
+matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 120G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+````
+####failed again - error:
+Thursday, January 28, 2016: 12:11:13	CMD: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 15910263819  --canonical  both.fa
+terminate called after throwing an instance of 'jellyfish::large_hash::array_base<jellyfish::mer_dna_ns::mer_base_static<unsigned long, 0>, unsigned long, atomic::gcc, jellyfish::large_hash::array<jellyfish::mer_dna_ns::mer_base_static<unsigned long, 0>, unsigned long, atomic::gcc, allocators::mmap> >::ErrorAllocation'
+  what():  Failed to allocate 63641055280 bytes of memory
+Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 15910263819  --canonical  both.fa died with ret 134 at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1990.
+
+#### trying again using default memory settings
+
+````
+matt@matt-VirtualBox:/media/sf_vmdata/Ai/results$ /home/matt/sw/trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
 ````
