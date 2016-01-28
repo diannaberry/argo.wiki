@@ -1,3 +1,4 @@
+##codes that worked at least a little
 ##FastQC
 __code__
 ```bash
