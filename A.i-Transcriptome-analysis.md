@@ -1,5 +1,6 @@
 ##codes that worked at least a little
 ##FastQC
+*26Jan2016*
 __code__
 ```bash
 $ ~/FastQC/fastqc *.fastq
