@@ -134,4 +134,4 @@ had to install bowtie first
 ````
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
 ````
-
+did not normalize.  This is taking FOREVER
