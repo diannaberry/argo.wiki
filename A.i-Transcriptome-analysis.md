@@ -125,3 +125,13 @@ Error, cmd: /home/matt/sw/trinityrnaseq_r20140717/Chrysalis/Chrysalis -i both.fa
  at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1525.
 	main::run_chrysalis('/media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchwo...', 'both.fa', 200, 500, undef, 'both.fa') called at /home/matt/sw/trinityrnaseq_r20140717/Trinity line 1335
 ````
+
+#### per matt, run Trinity on Linus 3, a designated Trinity machine with additional memory
+Ran into issues with folder sharing, but matt fixed it saying that when the updates were made, sharing had to be reconifgured 
+
+### ran Trinity with all data (allforward.fq and allreverse.fq) on Linus 3
+had to install bowtie first
+````
+gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
+````
+
