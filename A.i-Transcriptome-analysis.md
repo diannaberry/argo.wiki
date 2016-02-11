@@ -15,7 +15,6 @@ matt@matt-VirtualBox:/media/sf_vmdata/Ai/results/fastqc$ cat */summary.txt > fas
 
 ***
 
-
 ##Trimmomatic
 *2015*
 
@@ -135,3 +134,9 @@ had to install bowtie first
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
 ````
 did not normalize.  This is taking FOREVER
+
+after 2 days of parsing >1000M kmers, halted run, deleted all filesand started over with normalization
+
+````
+gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
+````
