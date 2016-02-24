@@ -140,3 +140,9 @@ after 2 days of parsing >1000M kmers, halted run, deleted all filesand started o
 ````
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
 ````
+
+Spent >5 days on "pruning kmers" (1.4billion kmer count
+Restarting assembly on with normalliztion on controls only on linus3
+`````
+gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+````
