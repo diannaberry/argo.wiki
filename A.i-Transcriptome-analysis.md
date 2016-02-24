@@ -141,8 +141,133 @@ after 2 days of parsing >1000M kmers, halted run, deleted all filesand started o
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 120G --left /media/sf_vmdata/Ai/data/allforward.fq --right /media/sf_vmdata/Ai/data/allreverse.fq --output /media/sf_vmdata/Ai/results/trinityoutput/
 ````
 
-Spent >5 days on "pruning kmers" (1.4billion kmer count
+####Spent >5 days on "pruning kmers" (1.4billion kmer count
 Restarting assembly on with normalliztion on controls only on linus3.  Machine was very slow to respond, so I restarted it before running the code below
 ````
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+````
+
+####Died with following error:
+````
+gobler@linus3:~/sw$  trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
+Current settings:
+time(seconds)        unlimited
+file(blocks)         unlimited
+data(kbytes)         unlimited
+stack(kbytes)        8192
+coredump(blocks)     0
+memory(kbytes)       unlimited
+locked memory(kbytes) 64
+process              629545
+nofiles              1024
+vmemory(kbytes)      unlimited
+locks                unlimited
+
+
+Paired mode requires bowtie. Found bowtie at: /usr/bin/bowtie
+
+ and bowtie-build at /usr/bin/bowtie-build
+
+
+Found samtools at: /usr/bin/samtools
+
+-since butterfly will eventually be run, lets test for proper execution of java
+#######################################
+Running Java Tests
+Wednesday, February 24, 2016: 15:56:01	CMD: java -Xmx64m -jar /home/gobler/sw/trinityrnaseq_r20140717/util/support_scripts/ExitTester.jar 0
+CMD finished (0 seconds)
+Wednesday, February 24, 2016: 15:56:01	CMD: java -Xmx64m -jar /home/gobler/sw/trinityrnaseq_r20140717/util/support_scripts/ExitTester.jar 1
+-we properly captured the java failure status, as needed.  Looking good.
+Java tests succeeded.
+###################################
+
+Converting input files. (in parallel)left file exists, nothing to doright file exists, nothing to doDone converting input files.Wednesday, February 24, 2016: 15:56:02	CMD: cat left.fa right.fa > both.fa
+CMD finished (45 seconds)
+-------------------------------------------
+----------- Jellyfish  --------------------
+-- (building a k-mer catalog from reads) --
+-------------------------------------------
+
+Wednesday, February 24, 2016: 15:57:01	CMD: /home/gobler/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish count -t 2 -m 25 -s 1377378889  --canonical  both.fa
+CMD finished (191 seconds)
+Wednesday, February 24, 2016: 16:00:12	CMD: /home/gobler/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish dump -L 1 mer_counts.jf > jellyfish.kmers.fa
+CMD finished (188 seconds)
+Wednesday, February 24, 2016: 16:03:20	CMD: /home/gobler/sw/trinityrnaseq_r20140717/trinity-plugins/jellyfish/bin/jellyfish histo -t 2 -o jellyfish.kmers.fa.histo mer_counts.jf
+CMD finished (18 seconds)
+Wednesday, February 24, 2016: 16:03:39	CMD: touch jellyfish.1.finished
+CMD finished (0 seconds)
+----------------------------------------------
+--------------- Inchworm ---------------------
+-- (Linear contig construction from k-mers) --
+----------------------------------------------
+
+Wednesday, February 24, 2016: 16:03:39	CMD: /home/gobler/sw/trinityrnaseq_r20140717/Inchworm/bin/inchworm --kmers jellyfish.kmers.fa --run_inchworm -K 25 -L 25 --monitor 1  --DS  --keep_tmp_files  --num_threads 2  --PARALLEL_IWORM  > /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa.tmp
+Kmer length set to: 25
+Min assembly length set to: 25
+Monitor turned on, set to: 1
+-retaining tmp files
+double stranded mode set
+setting number of threads to: 2
+-setting parallel iworm mode.
+-reading Kmer occurences...
+ [78M] Kmers parsed.     
+ done parsing 78986543 Kmers, 78986543 added, taking 233 seconds.
+
+TIMING KMER_DB_BUILDING 233 s.
+Pruning kmers (min_kmer_count=1 min_any_entropy=0 min_ratio_non_error=0.05)
+Pruned 198810 kmers from catalog.
+	Pruning time: 148 seconds = 2.46667 minutes.
+
+TIMING PRUNING 148 s.
+-populating the kmer seed candidate list.
+Kcounter hash size: 78986543
+Processed 78787733 non-zero abundance kmers in kcounter.
+-Not sorting list of kmers, given parallel mode in effect.
+-beginning inchworm contig assembly.
+Total kcounter hash size: 78986543 vs. sorted list size: 78787733
+num threads set to: 2
+Done opening file. tmp.iworm.fa.pid_2673.thread_0
+Done opening file. tmp.iworm.fa.pid_2673.thread_1
+
+	Iworm contig assembly time: 719 seconds = 11.9833 minutes.
+
+TIMING CONTIG_BUILDING 719 s.
+
+TIMING PROG_RUNTIME 1120 s.
+CMD finished (1137 seconds)
+Wednesday, February 24, 2016: 16:22:36	CMD: touch /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa.finished
+CMD finished (0 seconds)
+Wednesday, February 24, 2016: 16:22:36	CMD: /home/gobler/sw/trinityrnaseq_r20140717/Chrysalis/Chrysalis -i both.fa -iworm /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa -o /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/chrysalis -cpu 2  -min_glue 2 -min_iso_ratio 0.05 -glue_factor 0.05 -kmer_size 24 -weldmer_size 48  -min 200 -dist 500 -max_reads 200000  -sort_exec "/usr/bin/sort --parallel=2"  -sort_buffer_size 10G -max_mem_reads 10000000  -paired  -reads_for_pairs both.fa  -butterfly /home/gobler/sw/trinityrnaseq_r20140717/Butterfly/Butterfly.jar  2>&1 
+Path to executables: /home/gobler/sw/trinityrnaseq_r20140717/Chrysalis/
+-------------------
+---- Chrysalis ----
+-------------------
+
+###########################################################
+## Running Bowtie to map fragment ends to Inchworm Contigs
+## to use pairing info for Chrysalis' clustering 
+###############################################################
+
+CMD: ln -sf /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa target.fa 
+ln: failed to create symbolic link ‘target.fa’: Read-only file system
+COMMAND: ln -sf /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa target.fa 
+Died with exit code 256
+Exiting.
+time(seconds)        unlimited
+file(blocks)         unlimited
+data(kbytes)         unlimited
+stack(kbytes)        8192
+coredump(blocks)     0
+memory(kbytes)       unlimited
+locked memory(kbytes) 64
+process              629545
+nofiles              1024
+vmemory(kbytes)      unlimited
+locks                unlimited
+
+Error, the Chrysalis process failed:
+Error, cmd: /home/gobler/sw/trinityrnaseq_r20140717/Chrysalis/Chrysalis -i both.fa -iworm /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa -o /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/chrysalis -cpu 2  -min_glue 2 -min_iso_ratio 0.05 -glue_factor 0.05 -kmer_size 24 -weldmer_size 48  -min 200 -dist 500 -max_reads 200000  -sort_exec "/usr/bin/sort --parallel=2"  -sort_buffer_size 10G -max_mem_reads 10000000  -paired  -reads_for_pairs both.fa  -butterfly /home/gobler/sw/trinityrnaseq_r20140717/Butterfly/Butterfly.jar  2>&1  died with ret 65280 at trinityrnaseq_r20140717/Trinity line 1990.
+
+ at trinityrnaseq_r20140717/Trinity line 1525.
+	main::run_chrysalis('/media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchwo...', 'both.fa', 200, 500, undef, 'both.fa') called at trinityrnaseq_r20140717/Trinity line 1335
 ````
