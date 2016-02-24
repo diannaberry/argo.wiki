@@ -142,7 +142,7 @@ gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 
 ````
 
 Spent >5 days on "pruning kmers" (1.4billion kmer count
-Restarting assembly on with normalliztion on controls only on linus3
-`````
+Restarting assembly on with normalliztion on controls only on linus3.  Machine was very slow to respond, so I restarted it before running the code below
+````
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output /media/sf_vmdata/Ai/results/trinityoutput_controlsonly
 ````
