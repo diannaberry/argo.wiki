@@ -278,7 +278,8 @@ continuing to get error regarding making link
 CMD: ln -sf /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa target.fa 
 ln: failed to create symbolic link ‘target.fa’: Read-only file system
 
-Tried rerunning but sending all results to local folder
+Tried rerunning but sending all results to local folder.  This got through the "failed to create symbolic link" usually encountered at the beginning of Bowtie
+
 ````
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output argo/results
 ````
