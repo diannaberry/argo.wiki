@@ -271,3 +271,14 @@ Error, cmd: /home/gobler/sw/trinityrnaseq_r20140717/Chrysalis/Chrysalis -i both.
  at trinityrnaseq_r20140717/Trinity line 1525.
 	main::run_chrysalis('/media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchwo...', 'both.fa', 200, 500, undef, 'both.fa') called at trinityrnaseq_r20140717/Trinity line 1335
 ````
+
+####
+continuing to get error regarding making link
+####
+CMD: ln -sf /media/sf_vmdata/Ai/results/trinityoutput_controlsonly/inchworm.K25.L25.DS.fa target.fa 
+ln: failed to create symbolic link ‘target.fa’: Read-only file system
+
+Tried rerunning but sending all results to local folder
+````
+gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output argo/results
+````
