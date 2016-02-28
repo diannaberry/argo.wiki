@@ -284,7 +284,8 @@ gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 
 ````
 
 Trinity was a success!!!  Woot woot.
-Running Trinotate.  COpied and moved Trinity.fasta file to Linus 2 machine local folder and ran as below
+##Trinotate.  
+COpied and moved Trinity.fasta file to Linus 2 machine local folder and ran as below
 
 ````
 ./TransDecoder.LongOrfs -t /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta 
