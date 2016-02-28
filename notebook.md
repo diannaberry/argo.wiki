@@ -282,3 +282,10 @@ Tried rerunning but sending all results to local folder.  This got through the "
 ````
 gobler@linus3:~/sw$ trinityrnaseq_r20140717/Trinity --normalize_max_read_cov 30 --seqType fq --JM 10G --left /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq  --right /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq --output argo/results
 ````
+
+Trinity was a success!!!  Woot woot.
+Running Trinotate.  COpied and moved Trinity.fasta file to Linus 2 machine local folder and ran as below
+
+````
+./TransDecoder.LongOrfs -t /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta 
+````
