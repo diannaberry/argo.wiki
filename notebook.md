@@ -292,12 +292,28 @@ COpied and moved Trinity.fasta file to Linus 2 machine local folder and ran as b
 ./TransDecoder.LongOrfs -t /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta 
 ````
 
+***
+
 ### Blast Search Trinity Transcripts
 #### downloading databases (uniprot_sprot.trinotate.pep and uniprot_uniref90.pep)
 [Database instructions here](https://trinotate.github.io/#SoftwareRequired)
 #### generic command
 ````
-blastx -query Trinity.fasta -db uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastx.outfmt6
+ -query Trinity.fasta -db uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastx.outfmt6
+````
+Could not seem to get blastx to work using command below.  Continually getting below error inspite of moving files, re-unzipping, etc.
+````
+BLAST Database error: No alias or index file found for protein database [uniprot_sprot.trinotate_v2.0.pep] in search path [/home/matt/sw/ncbi-blast-2.2.29+::]
+````
+###Took FOREVER to get databases to be recognized 
+Finally worked by:
+1. Downloading zip file of database using chrome within virtual machine. 
+2. Moved zipped file (using right click function) to ncbi/db folder.
+````
+mv uniprot_sprot.trinotate_v2.0.pep.gz uniprot_sprot.trinotate.pep.gz
+gunzip uniprot_sprot.trinotate.pep.gz
+makeblastdb -in uniprot_sprot.trinotate.pep -dbtype prot
+````
+4. navigated to ncbi folder and ran blast command.  still had same problem... had to put in full path for database file
 
-
-
+BEFORE CLOSING OUT TERMINAL COPY AND PASTE CODE HERE
