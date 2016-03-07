@@ -316,4 +316,16 @@ makeblastdb -in uniprot_sprot.trinotate.pep -dbtype prot
 ````
 4. navigated to ncbi folder and ran blast command.  still had same problem... had to put in full path for database file
 
-BEFORE CLOSING OUT TERMINAL COPY AND PASTE CODE HERE
+# search Trinity transcripts
+````
+matt@matt-VirtualBox:~/sw/ncbi-blast-2.2.29+$ blastx -query /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta -db /home/matt/sw/ncbi-blast-2.2.29+/db/uniprot_sprot.trinotate.pep
+````
+Approx 8 days run time
+
+# search Transcoder predicted proteins
+
+Generic code: blastp -query transdecoder.pep -db uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastp.outfmt6
+
+````
+matt@matt-VirtualBox:~/sw/ncbi-blast-2.2.29+$ blastp -query /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep -db /home/matt/sw/ncbi-blast-2.2.29+/db/uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastp.outfmt6
+````
