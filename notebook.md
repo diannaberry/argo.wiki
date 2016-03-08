@@ -320,16 +320,19 @@ makeblastdb -in uniprot_sprot.trinotate.pep -dbtype prot
 ````
 matt@matt-VirtualBox:~/sw/ncbi-blast-2.2.29+$ blastx -query /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta -db /home/matt/sw/ncbi-blast-2.2.29+/db/uniprot_sprot.trinotate.pep
 ````
-Approx 8 days run time
-
-# search Transcoder predicted proteins
+Approx 8 days run time but seemed to finish successfully.
+***
+###search Transcoder predicted proteins
 
 Generic code: blastp -query transdecoder.pep -db uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastp.outfmt6
 
+Approx 2 days run time
+
+***
 ````
 matt@matt-VirtualBox:~/sw/ncbi-blast-2.2.29+$ blastp -query /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep -db /home/matt/sw/ncbi-blast-2.2.29+/db/uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastp.outfmt6
 ````
-
+***
 ###Run HMMscan (HMMER)
 downloaded most recent version of PFAM.hmm database
 [PFAM](ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release)
@@ -340,6 +343,8 @@ Generic code: hmmscan --cpu 8 --domtblout TrinotatePFAM.out Pfam-A.hmm transdeco
 ````
 matt@matt-VirtualBox:~/sw/hmmer-3.1b1-linux-intel-x86_64$  hmmscan --cpu 8 --domtblout /media/sf_vmdata/Ai/results/trinotate/TrinotatePFAM.out /home/matt/sw/Trinotate_r20140708/Pfam-A.hmm /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep > /media/sf_vmdata/Ai/results/trinotate/pfam.log
 ````
+
+***
 
 ###Run Signal P
 Generic code: signalp -f short -n signalp.out transdecoder.pep
