@@ -349,7 +349,7 @@ matt@matt-VirtualBox:~/sw/hmmer-3.1b1-linux-intel-x86_64$  hmmscan --cpu 8 --dom
 ###Run Signal P
 Generic code: signalp -f short -n signalp.out transdecoder.pep
 ````
-(navtoignalpdirectory)signalp -f short -n /media/sf_vmdata/Ai/restults/trinotate/signalp.out /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep
+matt@matt-VirtualBox:~/sw/signalp-4.1$ ./signalp -f short -n /media/sf_vmdata/Ai/restults/trinotate/signalp.out /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep
 ````
 
 ###Run TMHMM for transmembrane domains
