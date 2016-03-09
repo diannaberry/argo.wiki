@@ -351,7 +351,7 @@ Generic code: signalp -f short -n signalp.out transdecoder.pep
 ````
 matt@matt-VirtualBox:~/sw/signalp-4.1$ ./signalp -f short -n /media/sf_vmdata/Ai/restults/trinotate/signalp.out /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep
 ````
-
+***
 ###Run TMHMM for transmembrane domains
 Did not work... immediatley returned command prompt and resulted in tmhmm.out file of 0kB. Skipping this for now...
 Generic code:  tmhmm --short < transdecoder.pep > tmhmm.out
@@ -359,11 +359,10 @@ Generic code:  tmhmm --short < transdecoder.pep > tmhmm.out
 matt@matt-VirtualBox:~/sw/tmhmm-2.0c/bin$ ./tmhmm --short < /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep > /media/sf_vmdata/Ai/results/trinotate/tmhmm.out
 
 ```
-
+***
 ###rRNAmmer
 did not work (see commands and error below) optional so moving on for now.
 Generic code: $TRINOTATE_HOME/util/rnammer_support/RnammerTranscriptome.pl --transcriptome Trinity.fasta --path_to_rnammer /usr/bin/software/rnammer_v1.2/rnammer
-
 ````
 matt@matt-VirtualBox:~/sw/Trinotate_r20140708/util/rnammer_support$ ./RnammerTranscriptome.pl --transcriptome /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta --path_to_rnammer /usr/bin/software/rnammer_v1.2/rnammer
 CMD: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/superScaffoldGenerator.pl /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta transcriptSuperScaffold 100
@@ -396,7 +395,7 @@ FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any 
 CMD: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl -R tmp.superscaff.rnammer.gff -T transcriptSuperScaffold.bed > Trinity.fasta.rnammer.gff
 WARNING: No RNAMMER features are described in file: tmp.superscaff.rnammer.gff at /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl line 46.
 Error, cmd: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl -R tmp.superscaff.rnammer.gff -T transcriptSuperScaffold.bed > Trinity.fasta.rnammer.gff died with ret 65280 at ./RnammerTranscriptome.pl line 80.
-
+````
 ***
 ###Load Transcripts and coding regions
 Generic Code: $TRINITY_HOME/util/support_scripts/get_Trinity_gene_to_trans_map.pl Trinity.fasta >  Trinity.fasta.gene_trans_map
