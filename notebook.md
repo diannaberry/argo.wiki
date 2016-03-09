@@ -409,4 +409,27 @@ Generic code: Trinotate Trinotate.sqlite init --gene_trans_map Trinity.fasta.gen
 ````
 matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite init --gene_trans_map /media/sf_vmdata/Ai/results/trinotate/Trinity.fasta.gene_trans_map --transcript_fasta /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta --transdecoder_pep /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep
 ````
-
+***
+###Load Protein Hits
+Generic code: Trinotate Trinotate.sqlite LOAD_swissprot_blastp blastp.outfmt6
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite LOAD_swissprot_blastp /home/matt/sw/ncbi-blast-2.2.29+/blastp.outfmt6^C
+````
+***
+###Load transcript hits
+generic code: Trinotate Trinotate.sqlite LOAD_swissprot_blastx blastx.outfmt6
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite LOAD_swissprot_blastx /home/matt/sw/ncbi-blast-2.2.29+/blastx.outfmt6
+````
+***
+###Load PFAM
+generic code: Trinotate Trinotate.sqlite LOAD_pfam TrinotatePFAM.out
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite LOAD_pfam /media/sf_vmdata/Ai/results/trinotate/TrinotatePFAM.out
+````
+****
+###Output Annotation report (other options to load didnt work)
+generic code: Trinotate Trinotate.sqlite report [opts] > trinotate_annotation_report.xls
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$  ./Trinotate /media/sf_vmdata/swissTrembl.sqlite   report -E 0.0001 > /media/sf_vmdata/Ai/results/trinotate/trinotate_annotation_report.xls
+````
