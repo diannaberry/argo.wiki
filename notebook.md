@@ -353,13 +353,47 @@ matt@matt-VirtualBox:~/sw/signalp-4.1$ ./signalp -f short -n /media/sf_vmdata/Ai
 ````
 
 ###Run TMHMM for transmembrane domains
+Did not work... immediatley returned command prompt and resulted in tmhmm.out file of 0kB. Skipping this for now...
 Generic code:  tmhmm --short < transdecoder.pep > tmhmm.out
 ````
-(nav to tmhmm directory) tmhmm --short < /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep > /media/sf_vmdata/Ai/restults/trinotate/tmhmm.out
+matt@matt-VirtualBox:~/sw/tmhmm-2.0c/bin$ ./tmhmm --short < /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep > /media/sf_vmdata/Ai/results/trinotate/tmhmm.out
+
 ```
 
 ###rRNAmmer
+did not work (see commands and error below) optional so moving on for now.
 Generic code: $TRINOTATE_HOME/util/rnammer_support/RnammerTranscriptome.pl --transcriptome Trinity.fasta --path_to_rnammer /usr/bin/software/rnammer_v1.2/rnammer
 
 ````
-(nav to Rnammer...) $TRINOTATE_HOME/util/rnammer_support/RnammerTranscriptome.pl --transcriptome media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta --path_to_rnammer /usr/bin/software/rnammer_v1.2/rnammer
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708/util/rnammer_support$ ./RnammerTranscriptome.pl --transcriptome /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta --path_to_rnammer /usr/bin/software/rnammer_v1.2/rnammer
+CMD: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/superScaffoldGenerator.pl /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta transcriptSuperScaffold 100
+acc: c142388_g1_i1     
+
+Done.
+
+CMD: perl /usr/bin/software/rnammer_v1.2/rnammer -S euk -m tsu,lsu,ssu -gff tmp.superscaff.rnammer.gff < transcriptSuperScaffold.fasta
+Can't open perl script "/usr/bin/software/rnammer_v1.2/rnammer": No such file or directory
+Error, cmd: perl /usr/bin/software/rnammer_v1.2/rnammer -S euk -m tsu,lsu,ssu -gff tmp.superscaff.rnammer.gff < transcriptSuperScaffold.fasta died with ret 512 at ./RnammerTranscriptome.pl line 80.
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708/util/rnammer_support$ ./RnammerTranscriptome.pl --transcriptome /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta --path_to_rnammer /home/matt/sw/rnammer-1.2/rnammer
+CMD: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/superScaffoldGenerator.pl /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta transcriptSuperScaffold 100
+acc: c142388_g1_i1     
+
+Done.
+
+CMD: perl /home/matt/sw/rnammer-1.2/rnammer -S euk -m tsu,lsu,ssu -gff tmp.superscaff.rnammer.gff < transcriptSuperScaffold.fasta
+
+FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any effect
+
+FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any effect
+
+FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any effect
+
+FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any effect
+
+FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any effect
+
+FATAL: POSIX threads support is not compiled into HMMER; --cpu doesn't have any effect
+CMD: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl -R tmp.superscaff.rnammer.gff -T transcriptSuperScaffold.bed > Trinity.fasta.rnammer.gff
+WARNING: No RNAMMER features are described in file: tmp.superscaff.rnammer.gff at /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl line 46.
+Error, cmd: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl -R tmp.superscaff.rnammer.gff -T transcriptSuperScaffold.bed > Trinity.fasta.rnammer.gff died with ret 65280 at ./RnammerTranscriptome.pl line 80.
+
