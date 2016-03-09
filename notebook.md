@@ -397,3 +397,17 @@ CMD: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_suppers
 WARNING: No RNAMMER features are described in file: tmp.superscaff.rnammer.gff at /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl line 46.
 Error, cmd: /home/matt/sw/Trinotate_r20140708/util/rnammer_support/util/rnammer_supperscaffold_gff_to_indiv_transcripts.pl -R tmp.superscaff.rnammer.gff -T transcriptSuperScaffold.bed > Trinity.fasta.rnammer.gff died with ret 65280 at ./RnammerTranscriptome.pl line 80.
 
+***
+###Load Transcripts and coding regions
+Generic Code: $TRINITY_HOME/util/support_scripts/get_Trinity_gene_to_trans_map.pl Trinity.fasta >  Trinity.fasta.gene_trans_map
+
+````
+matt@matt-VirtualBox:~/sw/trinityrnaseq_r20140717$ ./util/support_scripts/get_Trinity_gene_to_trans_map.pl /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta > /media/sf_vmdata/Ai/results/trinotate/Trinity.fasta.gene_trans_map
+````
+***
+###Load into sqlite database
+Generic code: Trinotate Trinotate.sqlite init --gene_trans_map Trinity.fasta.gene_trans_map --transcript_fasta Trinity.fasta --transdecoder_pep transdecoder.pep
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite init --gene_trans_map /media/sf_vmdata/Ai/results/trinotate/Trinity.fasta.gene_trans_map --transcript_fasta /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta --transdecoder_pep /home/matt/sw/TransDecoder-2.0.1/Trinity.fasta.transdecoder_dir/longest_orfs.pep
+````
+
