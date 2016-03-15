@@ -466,7 +466,7 @@ Types "make ebseq"
 matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-prepare-reference --bowtie2 /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta RSEMREF031516
 ````
 ###calculating expression values
-####repeat for each pair. Tried to direct path to save file in Ai/Results/ directory but it couldn't redirect there for some reason. 
+repeat for each pair. Tried to direct path to save file in Ai/Results/ directory but it couldn't redirect there for some reason. 
 ````
 matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-calculate-expression --time --bowtie2 -p 16 --paired-end /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq RSEMREF031516 CD001````
 
