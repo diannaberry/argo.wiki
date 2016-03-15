@@ -462,7 +462,10 @@ Types "make ebseq"
 [RSEM walk through](http://deweylab.github.io/RSEM/README.html)
 
 ####preparing reference
+````
 matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-prepare-reference --bowtie2 /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta RSEMREF031516
-
+````
 ###calculating expression values
+````
 matt@matt-VirtualBox:/media/sf_vmdata/argo$ /home/matt/sw/rsem-1.2.22/rsem-calculate-expression --time --bowtie2 -p 16 --paired-end /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq RSEMREFCDOO1002 /media/sf_vmdata/argo/RSEM/CD001
+````
