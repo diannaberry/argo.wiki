@@ -470,3 +470,4 @@ repeat for each pair. Tried to direct path to save file in Ai/Results/ directory
 ````
 matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-calculate-expression --time --bowtie2 -p 16 --paired-end /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq RSEMREF031516 CD001````
 
+matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-calculate-expression --time --bowtie2 -p 16 --paired-end /media/sf_vmdata/argo/CD002_1_output_forward_paired.fq /media/sf_vmdata/argo/CD002_3_output_reverse_paired.fq RSEMREF031516 CD002
