@@ -453,3 +453,16 @@ matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swis
 ````
 matt@matt-VirtualBox:~/sw/Trinotate_r20140708$  ./Trinotate /media/sf_vmdata/swissTrembl.sqlite   report -E 0.0001 > /media/sf_vmdata/Ai/results/trinotate/trinotate_annotation_report.xls
 ````
+***
+####Redoing RSEM analysis
+Downloaded newest version of RSEM 1.2.29- used file extractor. 
+Typed "make" in RSEM directory
+Types "make ebseq"
+
+[RSEM walk through](http://deweylab.github.io/RSEM/README.html)
+
+####preparing reference
+matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-prepare-reference --bowtie2 /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta RSEMREF031516
+
+###calculating expression values
+matt@matt-VirtualBox:/media/sf_vmdata/argo$ /home/matt/sw/rsem-1.2.22/rsem-calculate-expression --time --bowtie2 -p 16 --paired-end /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq RSEMREFCDOO1002 /media/sf_vmdata/argo/RSEM/CD001
