@@ -428,8 +428,28 @@ generic code: Trinotate Trinotate.sqlite LOAD_pfam TrinotatePFAM.out
 matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite LOAD_pfam /media/sf_vmdata/Ai/results/trinotate/TrinotatePFAM.out
 ````
 ****
-###Output Annotation report (other options to load didnt work)
+###Output Annotation report 
+other optional parameters not loaded
 generic code: Trinotate Trinotate.sqlite report [opts] > trinotate_annotation_report.xls
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$  ./Trinotate /media/sf_vmdata/swissTrembl.sqlite   report -E 0.0001 > /media/sf_vmdata/Ai/results/trinotate/trinotate_annotation_report.xls
+````
+No data in blastx column.  redoing blastx file. existing file is 0kb and empty
+***
+###blastX redo
+generic: blastx -query Trinity.fasta -db uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > blastx.outfmt6
+
+code used to yield 8 day empty file. looks like I never specified output. 
+````
+matt@matt-VirtualBox:~/sw/ncbi-blast-2.2.29+$ blastx -query /media/sf_vmdata/argo/CD001002Assembly/Trinity.fasta -db /home/matt/sw/ncbi-blast-2.2.29+/db/uniprot_sprot.trinotate.pep -num_threads 8 -max_target_seqs 1 -outfmt 6 > /media/sf_vmdata/Ai/results/trinotate/blastx.outfmt6
+````
+Let run and then reload into database.  Consdier renaming database to make sure nothing is leftover from last time (?)
+
+###reloading BlastX
+````
+matt@matt-VirtualBox:~/sw/Trinotate_r20140708$ ./Trinotate /media/sf_vmdata/swissTrembl.sqlite LOAD_swissprot_blastx /media/sf_vmdata/Ai/results/trinotate/blastx.outfmt6
+````
+####Generate New report
 ````
 matt@matt-VirtualBox:~/sw/Trinotate_r20140708$  ./Trinotate /media/sf_vmdata/swissTrembl.sqlite   report -E 0.0001 > /media/sf_vmdata/Ai/results/trinotate/trinotate_annotation_report.xls
 ````
