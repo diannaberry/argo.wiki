@@ -470,3 +470,16 @@ repeat for each pair. Tried to direct path to save file in Ai/Results/ directory
 ````
 matt@matt-VirtualBox:~/sw/RSEM-1.2.29$ ./rsem-calculate-expression --time --bowtie2 -p 16 --paired-end /media/sf_vmdata/argo/CD001_1_output_forward_paired.fq /media/sf_vmdata/argo/CD001_3_output_reverse_paired.fq RSEMREF031516 /media/sf_vmdata/Ai/results/RSEM/CD001
 ````
+*****
+###DESeq 
+3/29/2016 
+While remainder of samples are running RSEM, get DESeq running.
+Open R Studio on my lap top
+Following [these directions](http://bioconductor.org/packages/release/bioc/html/DESeq.html)
+Paste ````## try http:// if https:// URLs are not supported
+source("https://bioconductor.org/biocLite.R")
+biocLite("DESeq")```
+Installed all updates to previously installe dpackages when prompted.
+Copied and pasted "expected count" column for each sample into excel spread sheet "Master"
+Saved as Tab deliminted file
+
